@@ -18,8 +18,8 @@ $jumlah = mysqli_num_rows($hasil);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Anggota</title>
 </head>
-<body>
-    <table>
+<body>    
+    <table border= "1">
         <tr>
             <th>No</th>
             <th>Nomor Anggota</th>
@@ -27,6 +27,7 @@ $jumlah = mysqli_num_rows($hasil);
             <th>Email</th>
             <th>Nomor HP</th>
             <th>Jenis Anggota</th>
+            <th>Alamat</th>
             <th>Aksi</th>
         </tr>
         <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
@@ -37,8 +38,12 @@ $jumlah = mysqli_num_rows($hasil);
                 <td><?php echo htmlspecialchars($baris["email"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["no_hp"]); ?></td>
                 <td><?php echo htmlspecialchars($baris["jenis_anggota"]); ?></td>
+                <td><?php echo htmlspecialchars($baris["alamat"]); ?></td>
+
                 <td>
-                    <a href="detail_anggota.php?id=<?php echo (int) $baris["id"]; ?>">Detail</a>
+                    <a href="edit_anggota.php?id=<?= (int) $baris["id"]; ?>">
+                        Edit
+                    </a>
                     <form class="inline" action="hapus_anggota.php" method="post"
                         onsubmit="return confirm('Yakin ingin menghapus data ini?');">
                         <input type="hidden" name="id" value="<?php echo (int) $baris["id"]; ?>">
@@ -48,5 +53,6 @@ $jumlah = mysqli_num_rows($hasil);
             </tr>
         <?php } ?>
     </table>
+    <a href="form_anggota.php">Kembali ke formulir</a>
 </body>
 </html>
