@@ -14,7 +14,7 @@ if (isset($_SESSION['user_id'])) {
 } 
 
 //ambil pesan error (hanya tampil sekali)
-$error = isset($_SESSION['error']) ?  $_SESSION["login_error"] : "";
+$error = isset($_SESSION['login_error']) ?  $_SESSION["login_error"] : "";
 unset($_SESSION['login_error']);
 
 $status = isset($_GET['status']) ? $_GET["status"] : "";
