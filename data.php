@@ -5,7 +5,11 @@ Kelas: TI-2C
 --->
 
 <?php
+session_start();
+require_once ("auth.php");
 require_once ("koneksi.php");
+
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
 
 $sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat FROM anggota ORDER BY id DESC";
 $hasil = mysqli_query($koneksi, $sql);
@@ -17,8 +21,32 @@ $jumlah = mysqli_num_rows($hasil);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Anggota</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; } 
+        h1 { color: #1f3864; }
+        table { border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; } 
+        th { background: #1f3864; color: #fff; }
+        .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32; padding: 10px; }
+        .gagal { background: #fdecea; border-left: 5px solid #c0392b; padding: 10px; }
+        form.inline { display: inline; } 
+    </style>
 </head>
-<body>    
+<body>
+    <h1>Data Anggota Perpustakaan</h1>
+    <p>Halo, <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?></strong></p>
+        <a href="form_anggota.php">Tambah Anggota</a>
+        <form action="logout.php" method="POST" style="display:inline;"
+            onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
+
+    <?php if ($status === "terhapus") { ?>
+        <p class="sukses">Data anggota berhasil dihapus.</p>
+    <?php } elseif ($status === "diubah") { ?>
+        <p class="sukses">Data anggota berhasil diperbarui.</p>
+    <?php } ?>
+
     <table border= "1">
         <tr>
             <th>No</th>
@@ -54,5 +82,9 @@ $jumlah = mysqli_num_rows($hasil);
         <?php } ?>
     </table>
     <a href="form_anggota.php">Kembali ke formulir</a>
+    <?php
+    mysqli_free_result($hasil);
+    mysqli_close($koneksi);
+    ?>
 </body>
 </html>
